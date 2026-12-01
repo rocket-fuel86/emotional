@@ -1,56 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Scrub Template</title>
+  <title>Шаблон емоцій</title>
   <link rel="stylesheet" href="static/css/template.css">
 </head>
 <body>
 
-  <!--  ВИДЕО: Матвей Влад тут свое видео вставляйте -->
+  <!-- Фоновое видео -->
   <video id="video" src="videos/emotions.mp4" muted playsinline preload="auto"></video>
-
   <div class="overlay"></div>
   <div id="progress"></div>
 
-  <!--   СЕКЦИИ: добавляй / удаляй / меняй текст  -->
-  <div class="content">
+  <!-- Кнопки навигации -->
+  <a href="index.html" class="nav-btn btn-back" aria-label="Повернутися на головну сторінку">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span class="btn-back-text">Повернутися на головну сторінку</span>
+  </a>
 
-    <!-- Секция 1 -->
-    <div class="section">
-      <h1 class="fade-in">Заголовок первого экрана</h1>
-      <p class="fade-in">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <a href="#" class="btn fade-in">Кнопка</a>
-    </div>
+  <button id="scrollTopBtn" class="nav-btn btn-top" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
 
-    <!-- Секция 2 -->
-    <div class="section">
-      <h2 class="fade-in">Заголовок второго экрана</h2>
-      <p class="fade-in">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
+  <!-- Контент страницы -->
+  <main class="content">
 
-    <!-- Секция 3 -->
-    <div class="section">
-      <h2 class="fade-in">Заголовок третьего экрана</h2>
-      <p class="fade-in">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-    </div>
+    <!-- Экран 1: Главный заголовок -->
+    <section class="section hero">
+      <h1 class="fade-in">ЗАГОЛОВОК СТОРІНКИ</h1>
+      <p class="subtitle fade-in">Короткий опис</p>
+    </section>
 
-    <!-- Секция 4 -->
-    <div class="section">
-      <h2 class="fade-in">Заголовок четвёртого экрана</h2>
-      <p class="fade-in">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
-      <a href="#" class="btn fade-in">Ещё кнопка</a>
-    </div>
+    <!-- Экран 2: На ПК картинка слева, текст справа (на мобилке: заголовок -> картинка -> текст) -->
+    <section class="section content-block block-media-first">
+      <div class="text-col fade-in">
+        <h2>Підзаголовок</h2>
+        <p>
+          Sapien adipiscing urna consectetur rhoncus metus ornare egestas quisque turpis hendrerit tellus consequat. Porttitor pharetra sagittis maecenas pellentesque facilisis, eleifend lobortis interdum. Purus ultricies viverra interdum nullam montes venenatis orci auctor, vulputate diam nibh dui.
+        </p>
+      </div>
+      <div class="image-box fade-in">
+        <span>ЗОБРАЖЕННЯ</span>
+      </div>
+    </section>
 
-    <!-- Секция 5 -->
-    <div class="section">
-      <h2 class="fade-in">Последний экран</h2>
-      <p class="fade-in">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
-    </div>
+    <!-- Экран 3: На ПК текст слева, картинка справа (на мобилке: заголовок -> текст -> картинка) -->
+    <section class="section content-block block-text-first">
+      <div class="text-col fade-in">
+        <h2>Підзаголовок</h2>
+        <p>
+          Sapien adipiscing urna consectetur rhoncus metus ornare egestas quisque turpis hendrerit tellus consequat. Porttitor pharetra sagittis maecenas pellentesque facilisis, eleifend lobortis interdum. Purus ultricies viverra interdum nullam montes venenatis orci auctor, vulputate diam nibh dui.
+        </p>
+      </div>
+      <div class="image-box fade-in">
+        <span>ЗОБРАЖЕННЯ</span>
+      </div>
+    </section>
 
-  </div>
+    <!-- Подвал / Цитата -->
+    <footer class="section footer-section">
+      <div class="quote-card fade-in">
+        <blockquote class="quote-text">
+          «Значимим є не наші страхи і не наша тривожність, а те, як ми до них ставимося».
+        </blockquote>
+        <cite class="quote-author">Абрахам Маслоу</cite>
+        <div class="copyright">© 2026. Design by rocket-fuel86</div>
+      </div>
+    </footer>
+
+  </main>
+
   <script src="static/js/template.js"></script>
-
 </body>
 </html>
