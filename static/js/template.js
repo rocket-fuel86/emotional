@@ -1,39 +1,47 @@
-const video = document.getElementById('video');
-const progress = document.getElementById('progress');
+document.addEventListener("DOMContentLoaded", () => {
+    const video = document.getElementById("video");
+    const progress = document.getElementById("progress");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const fadeElements = document.querySelectorAll(".fade-in");
 
-// Ждём загрузки метаданных видео, потом разрешаем скрабб
-let videoReady = false;
+    // 1. Появление элементов при прокрутке
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, { threshold: 0.15 });
 
-video.addEventListener('loadedmetadata', () => {
-    videoReady = true;
-    // Сразу устанавливаем начальную позицию
-    handleScrub();
-});
+    fadeElements.forEach(el => observer.observe(el));
 
-// Принудительно начинаем загрузку
-video.load();
+    // 2. Скролл-синхронизация видео, прогресс-бар и видимость кнопки "Вверх"
+    window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollFraction = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
 
-function handleScrub() {
-    const scrollMax = document.body.scrollHeight - window.innerHeight;
-    if (scrollMax <= 0) return;
+        if (progress) {
+            progress.style.width = `${scrollFraction * 100}%`;
+        }
 
-    const t = window.scrollY / scrollMax;
+        if (video && video.duration) {
+            video.currentTime = scrollFraction * video.duration;
+        }
 
-    if (videoReady && video.duration) {
-    video.currentTime = t * video.duration;
-    }
-
-    progress.style.width = (t * 100) + '%';
-}
-
-// Скролл → позиция видео
-window.addEventListener('scroll', handleScrub);
-
-// Появление текста
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('show');
+        if (scrollTopBtn) {
+            if (scrollTop > 300) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
+        }
     });
-}, { threshold: 0.2 });
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // 3. Плавный возврат наверх
+    if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+});
