@@ -294,6 +294,37 @@ body[data-active-sector="3"] .sector-3-bg { opacity: 1; }
     pointer-events: none;
 }
 
+.ring-text-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.outer-ring:hover:not(:has(.glass-circle:hover)) .ring-text-svg,
+.outer-ring:focus-visible .ring-text-svg {
+    transform: scale(1.06);
+}
+
+.ring-text {
+    fill: rgba(255, 255, 255, 0.65);
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    transition: fill 0.3s ease;
+}
+
+.outer-ring:hover:not(:has(.glass-circle:hover)) .ring-text,
+.outer-ring:focus-visible .ring-text {
+    fill: rgba(255, 255, 255, 0.95);
+}
+
 @media (hover: hover) and (pointer: fine) {
     .chart-svg:hover .sector {
         fill-opacity: 0.15;
@@ -320,11 +351,16 @@ body[data-active-sector="3"] .sector-3-bg { opacity: 1; }
     }
 
     .outer-ring {
-        padding: 28px; /* Было 18–28px */
+        padding: 28px;
     }
 
     .glass-circle {
         width: min(340px, 70vw, calc(100svh - 250px));
+    }
+
+    .ring-text {
+        font-size: 11px;
+        letter-spacing: 2px;
     }
 }
 
@@ -352,6 +388,11 @@ body[data-active-sector="3"] .sector-3-bg { opacity: 1; }
 
     .glass-circle {
         width: min(70vw, calc(100svh - 230px));
+    }
+
+    .ring-text {
+        font-size: 12.5px;
+        letter-spacing: 1.8px;
     }
 }
 

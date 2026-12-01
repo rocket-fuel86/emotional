@@ -22,6 +22,17 @@
 
         <main class="chart-wrapper">
             <div id="webcam-ring" class="outer-ring liquid-glass-fx" role="button" tabindex="0">
+                <svg class="ring-text-svg" viewBox="0 0 400 400" aria-hidden="true">
+                    <defs>
+                        <path id="lens-arc" d="M 18,200 A 182,182 0 0,1 200,18" />
+                    </defs>
+                    <text class="ring-text">
+                        <textPath id="ring-text-path" href="#lens-arc" startOffset="50%" text-anchor="middle">
+                            СКАНЕР ЕМОЦІЙ
+                        </textPath>
+                    </text>
+                </svg>
+
                 <div class="glass-circle liquid-glass-fx">
                     <svg viewBox="0 0 400 400" class="chart-svg">
                         <path class="sector sector-1" data-sector="1" data-title="ЕМОЦІЇ"

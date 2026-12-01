@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sectors = document.querySelectorAll('.sector');
     const langBtn = document.getElementById('lang-btn');
     const webcamRing = document.getElementById('webcam-ring');
+    const ringTextPath = document.getElementById('ring-text-path');
 
     const translations = {
         uk: {
@@ -83,6 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updateTitle(dict.sectors[activeSector]);
         } else {
             updateTitle(dict.default, true);
+        }
+
+        if (ringTextPath) {
+            ringTextPath.textContent = dict.webcam;
         }
     }
 
