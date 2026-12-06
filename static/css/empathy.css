@@ -8,7 +8,6 @@ body {
     overflow-y: visible;
 }
 
-/* Динамический градиент из sector-3-bg (сектор ЭМПАТИЯ на главной) */
 .dynamic-bg {
     position: fixed;
     inset: 0;
@@ -39,7 +38,6 @@ body {
         inset 0 1px 1px rgba(255, 255, 255, 0.45);
 }
 
-/* Анимация переключения языка как на главной странице */
 [data-i18n] {
     transition:
         opacity 0.2s ease,
@@ -51,7 +49,6 @@ body {
     transform: translateY(-6px);
 }
 
-/* ═══ Hero-секция с автовоспроизводимым видео и маской плавного перехода ═══ */
 .hero {
     position: relative;
     z-index: 1;
@@ -123,7 +120,6 @@ h1 {
     text-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
 }
 
-/* ═══ Контент страницы ═══ */
 .content {
     position: relative;
     z-index: 2;
@@ -191,6 +187,7 @@ p {
 }
 
 .image-box {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     border-radius: 22px;
@@ -205,12 +202,13 @@ p {
 }
 
 .image-box img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
-/* ═══ Навигационные кнопки ═══ */
 .nav-btn {
     width: 46px;
     height: 46px;
@@ -262,7 +260,6 @@ p {
     pointer-events: auto;
 }
 
-/* ═══ Цитата / Футер ═══ */
 .footer-section {
     min-height: 65vh;
 }
@@ -300,7 +297,6 @@ p {
     color: rgba(255, 255, 255, 0.58);
 }
 
-/* ═══ Прогресс-бар прокрутки ═══ */
 #progress {
     position: fixed;
     bottom: 0;
@@ -312,7 +308,6 @@ p {
     transition: width 0.1s linear;
 }
 
-/* ═══ Адаптация под десктоп (>= 900px) ═══ */
 @media (min-width: 900px) {
     .hero {
         min-height: 96vh;

@@ -16,13 +16,14 @@ document.addEventListener("DOMContentLoaded", () => {
             kicker: "ЕМОЦІЙНИЙ ІНТЕЛЕКТ",
             heroTitle: "ЕМПАТІЯ",
             block1Title: "Що таке емпатія",
-            block1Text: "Емпатія — це глибинна навичка бачити світ очима іншого, не втрачаючи власних меж. Вона поєднує когнітивне розуміння мотивів співрозмовника та емоційний резонанс, дозволяючи створювати довіру, підтримувати у складні моменти й будувати здорові стосунки.",
+            block1Text: "Емпатія - це здатність розуміти переживання іншої людини та емоційно відгукуватися на них, розрізняючи власний і чужий досвід. Простими словами - намагатися зрозуміти, що відчуває людина і як вона бачить ситуацію, та перевіряти свої припущення в розмові.",
             block2Title: "Три виміри емпатії",
-            block2Text: "Психологи виокремлюють когнітивну емпатію (розуміння думок і перспективи іншого), емоційну емпатію (здатність щиро співпереживати) та емпатійну турботу — готовність підтримати дією тоді, коли людина цього справді потребує.",
-            block3Title: "Як розвивати емпатію",
-            block3Text: "Розвиток емпатії починається з активного слухання без поспішних оцінок і порад. Звертайте увагу на невербальні сигнали, ставте відкриті запитання та намагайтеся зрозуміти контекст, у якому перебуває співрозмовник, перш ніж робити висновки.",
-            imagePlaceholder: "ЗОБРАЖЕННЯ",
-            quoteText: "«Емпатія — це вміння почути те, що не було сказано словами, і побачити те, що приховано за зовнішньою реакцією».",
+            block2Text: "Психологи виокремлюють когнітивну емпатію (розуміння думок і перспективи іншого), емоційну емпатію (здатність щиро співпереживати) та емпатійну турботу - готовність підтримати дією тоді, коли людина цього справді потребує.",
+            block3Title: "Симпатія, співчуття та емпатія",
+            block3Text: "Симпатія - це емоційна прихильність або жаль до людини з позиції спостерігача, співчуття - щире бажання полегшити її біль, а емпатія - здатність прожити ситуацію її очима. Якщо симпатія каже «мені тебе шкода», то емпатія допомагає відчути стан іншого без зверхності й дистанції.",
+            block4Title: "Як розвивати емпатію",
+            block4Text: "Розвиток емпатії починається з активного слухання без поспішних оцінок і порад. Звертайте увагу на невербальні сигнали, ставте відкриті запитання та намагайтеся зрозуміти контекст, у якому перебуває співрозмовник, перш ніж робити висновки.",
+            quoteText: "«Емпатія - це вміння почути те, що не було сказано словами, і побачити те, що приховано за зовнішньою реакцією».",
             quoteAuthor: "Карл Роджерс"
         },
         en: {
@@ -34,11 +35,13 @@ document.addEventListener("DOMContentLoaded", () => {
             kicker: "EMOTIONAL INTELLIGENCE",
             heroTitle: "EMPATHY",
             block1Title: "What is Empathy",
-            block1Text: "Empathy is the deep ability to see the world through another person's eyes without losing your own boundaries. It combines cognitive understanding of someone's motives with emotional resonance, helping build trust, offer support in difficult moments, and nurture healthy relationships.",
+            block1Text: "Empathy is the ability to understand another person’s feelings and respond to them emotionally, while distinguishing between one’s own experiences and those of others. In simple terms, it means trying to understand what a person is feeling and how they view a situation, and testing your assumptions through conversation.",
             block2Title: "Three Dimensions of Empathy",
-            block2Text: "Psychologists distinguish cognitive empathy (understanding another person's thoughts and perspective), emotional empathy (the ability to genuinely share feelings), and empathic concern — the readiness to support through action when someone truly needs it.",
-            block3Title: "How to Develop Empathy",
-            block3Text: "Developing empathy starts with active listening free of hasty judgments or unsolicited advice. Pay attention to nonverbal cues, ask open-ended questions, and seek to understand the other person's context before drawing conclusions.",
+            block2Text: "Psychologists distinguish cognitive empathy (understanding another person's thoughts and perspective), emotional empathy (the ability to genuinely share feelings), and empathic concern - the readiness to support through action when someone truly needs it.",
+            block3Title: "Sympathy, Compassion, and Empathy",
+            block3Text: "Sympathy is feeling pity or emotional fondness from a distance, compassion is the sincere desire to ease another’s pain, and empathy is the ability to experience a situation through their eyes. While sympathy says “I feel sorry for you,” empathy connects with the other person’s state without superiority or detachment.",
+            block4Title: "How to Develop Empathy",
+            block4Text: "Developing empathy starts with active listening free of hasty judgments or unsolicited advice. Pay attention to nonverbal cues, ask open-ended questions, and seek to understand the other person's context before drawing conclusions.",
             imagePlaceholder: "IMAGE",
             quoteText: "“Empathy is the ability to hear what has not been said in words and to see what is hidden behind an outward reaction.”",
             quoteAuthor: "Carl Rogers"
@@ -94,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Автозапуск и зацикливание hero-видео с учётом prefers-reduced-motion
     if (heroVideo) {
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (prefersReducedMotion) {
@@ -104,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Прогресс-бар прокрутки и видимость кнопки "Наверх"
     window.addEventListener("scroll", () => {
         const scrollTop = window.scrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
