@@ -180,6 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
         sector.addEventListener('click', () => {
             if (sector.dataset.sector === '3') {
                 window.location.href = 'empathy.html';
+            } else if (sector.dataset.sector === '1') {
+                window.location.href = 'emotions.html';
             } else {
                 window.location.href = 'BLANK';
             }
