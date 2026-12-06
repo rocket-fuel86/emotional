@@ -1,17 +1,60 @@
-const EMOTION_PHRASES = {
-    happy: 'Ви щасливий (-а). Так тримати!',
-    neutral: 'Ви спокійний (-а) та врівноважений (-а).',
-    sad: 'Ви виглядаєте сумним (-ою). Все обов’язково налагодиться!',
-    surprised: 'Ви здивований (-а)! Щось привернуло вашу увагу?',
-    angry: 'Ви сердитий (-а). Зробіть глибокий вдих і видих.',
-    fearful: 'Ви відчуваєте тривогу. Ви в безпеці, все добре.',
-    disgusted: 'Вам щось не до вподоби. Спробуйте перемкнути увагу.'
-};
-
-const STATUS_MESSAGES = {
-    loadingModels: 'Завантаження моделі розпізнавання...',
-    requestingCamera: 'Надайте доступ до камери...',
-    noFace: 'Подивіться в камеру, щоб розпізнати емоцію...'
+const TRANSLATIONS = {
+    uk: {
+        pageTitle: 'Емоційний Інтелект — Розпізнавання емоцій',
+        btnLabel: 'EN',
+        backLabel: 'Повернутися на головну',
+        emotions: {
+            happy: 'Ви щасливий (-а). Так тримати!',
+            neutral: 'Ви спокійний (-а) та врівноважений (-а).',
+            sad: 'Ви виглядаєте сумним (-ою). Все обов’язково налагодиться!',
+            surprised: 'Ви здивований (-а)! Щось привернуло вашу увагу?',
+            angry: 'Ви сердитий (-а). Зробіть глибокий вдих і видих.',
+            fearful: 'Ви відчуваєте тривогу. Ви в безпеці, все добре.',
+            disgusted: 'Вам щось не до вподоби. Спробуйте перемкнути увагу.'
+        },
+        status: {
+            loadingModels: 'Завантаження моделі розпізнавання...',
+            requestingCamera: 'Надайте доступ до камери...',
+            noFace: 'Подивіться в камеру, щоб розпізнати емоцію...',
+            libError: 'Не вдалося завантажити бібліотеку розпізнавання. Оновіть сторінку.',
+            modelError: 'Помилка завантаження моделі розпізнавання. Перевірте наявність папки models або інтернет-з’єднання.',
+            permissionDenied: 'Доступ до камери заблоковано. Дозвольте використання камери в налаштуваннях браузера.',
+            notFound: 'Веб-камеру не знайдено на вашому пристрої.',
+            genericCameraError: 'Натисніть кнопку нижче, щоб надати доступ до камери.'
+        },
+        buttons: {
+            retry: 'Спробувати ще раз',
+            enableCamera: 'Увімкнути камеру'
+        }
+    },
+    en: {
+        pageTitle: 'Emotional Intelligence — Emotion Recognition',
+        btnLabel: 'UA',
+        backLabel: 'Back to home',
+        emotions: {
+            happy: 'You look happy. Keep it up!',
+            neutral: 'You look calm and balanced.',
+            sad: 'You look sad. Everything will definitely get better!',
+            surprised: 'You look surprised! Did something catch your attention?',
+            angry: 'You look angry. Take a deep breath in and out.',
+            fearful: 'You seem anxious. You are safe, everything is okay.',
+            disgusted: 'Something seems off-putting. Try shifting your focus.'
+        },
+        status: {
+            loadingModels: 'Loading recognition model...',
+            requestingCamera: 'Please allow camera access...',
+            noFace: 'Look into the camera to recognize your emotion...',
+            libError: 'Failed to load recognition library. Please refresh the page.',
+            modelError: 'Failed to load recognition model. Check the models folder or your internet connection.',
+            permissionDenied: 'Camera access is blocked. Allow camera usage in your browser settings.',
+            notFound: 'No webcam was found on your device.',
+            genericCameraError: 'Tap the button below to grant camera access.'
+        },
+        buttons: {
+            retry: 'Try again',
+            enableCamera: 'Enable camera'
+        }
+    }
 };
 
 const MODEL_SOURCES = [
@@ -27,19 +70,42 @@ const retryCameraBtn = document.getElementById('retryCameraBtn');
 const emotionCapsuleEl = document.getElementById('emotionCapsule');
 const emotionTextEl = document.getElementById('emotionText');
 const backButton = document.getElementById('backButton');
+const backButtonLabel = document.getElementById('backButtonLabel');
+const langBtn = document.getElementById('lang-btn');
 
 const SMOOTHING_WINDOW = 6;
 const DETECTION_INTERVAL_MS = 180;
 const NO_FACE_TIMEOUT_MS = 1200;
 
+let currentLang = 'uk';
 let modelsReady = false;
 let detectionTimer = null;
 let expressionHistory = [];
 let lastFaceTimestamp = 0;
-let currentDisplayedText = STATUS_MESSAGES.loadingModels;
-let textSwapTimeout = null;
 
-function setEmotionCaption(nextText) {
+let currentStatusKey = 'loadingModels';
+let currentRetryKey = 'enableCamera';
+let currentCaptionState = { type: 'status', key: 'loadingModels' };
+let currentDisplayedText = TRANSLATIONS.uk.status.loadingModels;
+let textSwapTimeout = null;
+let langSwapTimeout = null;
+
+function getDict() {
+    return TRANSLATIONS[currentLang];
+}
+
+function getCaptionText(state) {
+    const dict = getDict();
+    if (state.type === 'emotion') {
+        return dict.emotions[state.key] || dict.emotions.neutral;
+    }
+    return dict.status[state.key] || dict.status.loadingModels;
+}
+
+function setEmotionCaption(nextState) {
+    currentCaptionState = nextState;
+    const nextText = getCaptionText(nextState);
+
     if (currentDisplayedText === nextText) return;
     currentDisplayedText = nextText;
 
@@ -54,9 +120,62 @@ function setEmotionCaption(nextText) {
     }, 150);
 }
 
+function setPermissionStatus(statusKey, retryKey = null) {
+    currentStatusKey = statusKey;
+    statusTextEl.textContent = getDict().status[statusKey];
+
+    if (retryKey) {
+        currentRetryKey = retryKey;
+        retryCameraBtn.textContent = getDict().buttons[retryKey];
+        retryCameraBtn.style.display = 'inline-block';
+    } else {
+        retryCameraBtn.style.display = 'none';
+    }
+}
+
+function applyLanguage(lang, animate = true) {
+    currentLang = lang;
+    const dict = getDict();
+
+    document.documentElement.lang = lang;
+    document.title = dict.pageTitle;
+    langBtn.textContent = dict.btnLabel;
+    backButton.setAttribute('aria-label', dict.backLabel);
+
+    clearTimeout(langSwapTimeout);
+
+    if (!animate) {
+        backButtonLabel.textContent = dict.backLabel;
+        statusTextEl.textContent = dict.status[currentStatusKey];
+        retryCameraBtn.textContent = dict.buttons[currentRetryKey];
+        setEmotionCaption(currentCaptionState);
+        return;
+    }
+
+    backButtonLabel.classList.add('is-hidden');
+    statusTextEl.classList.add('is-hidden');
+    retryCameraBtn.classList.add('is-hidden');
+    setEmotionCaption(currentCaptionState);
+
+    langSwapTimeout = setTimeout(() => {
+        backButtonLabel.textContent = dict.backLabel;
+        statusTextEl.textContent = dict.status[currentStatusKey];
+        retryCameraBtn.textContent = dict.buttons[currentRetryKey];
+
+        backButtonLabel.classList.remove('is-hidden');
+        statusTextEl.classList.remove('is-hidden');
+        retryCameraBtn.classList.remove('is-hidden');
+    }, 180);
+}
+
+langBtn.addEventListener('click', () => {
+    const nextLang = currentLang === 'uk' ? 'en' : 'uk';
+    applyLanguage(nextLang, true);
+});
+
 async function loadEmotionModels() {
     if (typeof faceapi === 'undefined') {
-        statusTextEl.textContent = 'Не вдалося завантажити бібліотеку розпізнавання. Оновіть сторінку.';
+        setPermissionStatus('libError');
         return false;
     }
 
@@ -73,9 +192,7 @@ async function loadEmotionModels() {
         }
     }
 
-    statusTextEl.textContent = 'Помилка завантаження моделі розпізнавання. Перевірте наявність папки models або інтернет-з’єднання.';
-    retryCameraBtn.textContent = 'Спробувати ще раз';
-    retryCameraBtn.style.display = 'inline-block';
+    setPermissionStatus('modelError', 'retry');
     return false;
 }
 
@@ -85,7 +202,7 @@ function getSmoothedDominantEmotion(expressions) {
         expressionHistory.shift();
     }
 
-    const emotions = Object.keys(EMOTION_PHRASES);
+    const emotions = Object.keys(TRANSLATIONS.uk.emotions);
     let dominantEmotion = 'neutral';
     let maxAverage = -1;
 
@@ -131,11 +248,10 @@ function startEmotionDetectionLoop() {
             if (detection && detection.expressions) {
                 lastFaceTimestamp = now;
                 const emotionKey = getSmoothedDominantEmotion(detection.expressions);
-                const phrase = EMOTION_PHRASES[emotionKey] || EMOTION_PHRASES.neutral;
-                setEmotionCaption(phrase);
+                setEmotionCaption({ type: 'emotion', key: emotionKey });
             } else if (now - lastFaceTimestamp > NO_FACE_TIMEOUT_MS) {
                 expressionHistory = [];
-                setEmotionCaption(STATUS_MESSAGES.noFace);
+                setEmotionCaption({ type: 'status', key: 'noFace' });
             }
         } catch (err) {
             console.error('Помилка під час аналізу кадру:', err);
@@ -144,17 +260,16 @@ function startEmotionDetectionLoop() {
 }
 
 async function startCameraSession() {
-    retryCameraBtn.style.display = 'none';
     permissionCardEl.classList.remove('is-hidden');
 
     if (!modelsReady) {
-        statusTextEl.textContent = STATUS_MESSAGES.loadingModels;
-        setEmotionCaption(STATUS_MESSAGES.loadingModels);
+        setPermissionStatus('loadingModels');
+        setEmotionCaption({ type: 'status', key: 'loadingModels' });
         const loaded = await loadEmotionModels();
         if (!loaded) return;
     }
 
-    statusTextEl.textContent = STATUS_MESSAGES.requestingCamera;
+    setPermissionStatus('requestingCamera');
 
     try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -174,20 +289,18 @@ async function startCameraSession() {
             videoEl.play();
             videoEl.classList.add('is-ready');
             permissionCardEl.classList.add('is-hidden');
-            setEmotionCaption(STATUS_MESSAGES.noFace);
+            setEmotionCaption({ type: 'status', key: 'noFace' });
             startEmotionDetectionLoop();
         };
     } catch (error) {
         console.warn('Не вдалося отримати доступ до веб-камери:', error);
         if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
-            statusTextEl.textContent = 'Доступ до камери заблоковано. Дозвольте використання камери в налаштуваннях браузера.';
+            setPermissionStatus('permissionDenied', 'enableCamera');
         } else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
-            statusTextEl.textContent = 'Веб-камеру не знайдено на вашому пристрої.';
+            setPermissionStatus('notFound', 'enableCamera');
         } else {
-            statusTextEl.textContent = 'Натисніть кнопку нижче, щоб надати доступ до камери.';
+            setPermissionStatus('genericCameraError', 'enableCamera');
         }
-        retryCameraBtn.textContent = 'Увімкнути камеру';
-        retryCameraBtn.style.display = 'inline-block';
     }
 }
 
@@ -203,5 +316,6 @@ backButton.addEventListener('click', (e) => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(currentLang, false);
     startCameraSession();
 });
