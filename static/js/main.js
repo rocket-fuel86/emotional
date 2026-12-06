@@ -178,7 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         sector.addEventListener('click', () => {
-            window.location.href = 'BLANK';
+            if (sector.dataset.sector === '3') {
+                window.location.href = 'empathy.html';
+            } else {
+                window.location.href = 'BLANK';
+            }
         });
     });
 
