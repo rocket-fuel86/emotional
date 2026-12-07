@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0f0f;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ═══ Фоновое видео и затемнение ═══ */
+#video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100vw;
+    min-height: 100vh;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.82);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ═══ Контейнер контента (базовый — мобильный) ═══ */
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ═══ Секции ═══ */
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 0;
+}
+
+.hero {
+    text-align: center;
+}
+
+/* Мобильное расположение блоков точно по макету */
+.content-block {
+    gap: 1.5rem;
+}
+
+.text-col {
+    display: contents;
+}
+
+.block-media-first h2 { order: 1; }
+.block-media-first .image-box { order: 2; }
+.block-media-first p { order: 3; }
+
+.block-text-first h2 { order: 1; }
+.block-text-first p { order: 2; }
+.block-text-first .image-box { order: 3; }
+
+/* ═══ Кнопки навигации ═══ */
+.nav-btn {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(30, 30, 30, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    text-decoration: none;
+    transition: opacity 0.3s ease, transform 0.2s ease, background 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.04);
+}
+
+.btn-back {
+    top: 24px;
+    left: 20px;
+}
+
+/* Скрываем текст кнопки на телефонах */
+.btn-back-text {
+    display: none;
+}
+
+.btn-top {
+    bottom: 28px;
+    right: 20px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ═══ Типографика ═══ */
+h1 {
+    font-size: clamp(1.85rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.subtitle {
+    margin-top: 0.75rem;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-align: center;
+}
+
+p {
+    font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: left;
+}
+
+/* ═══ Контейнер изображения ═══ */
+.image-box {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    background: rgba(20, 20, 20, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ═══ Карточка цитаты (футер) ═══ */
+.footer-section {
+    min-height: 70vh;
+}
+
+.quote-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 1.75rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(180deg, rgba(35, 35, 35, 0.85) 0%, rgba(15, 15, 15, 0.95) 100%);
+    text-align: left;
+}
+
+.quote-text {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #ffffff;
+}
+
+.quote-author {
+    display: block;
+    margin-top: 0.75rem;
+    text-align: right;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.copyright {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* ═══ Прогресс-бар внизу ═══ */
+#progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #ffffff;
+    z-index: 15;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* ═══ Анимация появления ═══ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════════
+   АДАПТАЦИЯ ПОД КОМПЬЮТЕРЫ И НОУТБУКИ (>= 900px)
+   ══════════════════════════════════════════════════ */
+@media (min-width: 900px) {
+    .content {
+        max-width: 1140px;
+        padding: 0 4rem;
+    }
+
+    /* Кнопка "Назад" на ПК превращается в капсулу с текстом */
+    .btn-back {
+        top: 32px;
+        left: 36px;
+        width: auto;
+        height: 48px;
+        padding: 0 20px 0 16px;
+        border-radius: 999px;
+        gap: 10px;
+    }
+
+    .btn-back-text {
+        display: inline;
+        font-size: 0.95rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .btn-top {
+        width: 52px;
+        height: 52px;
+        bottom: 40px;
+        right: 40px;
+    }
+
+    /* Двухколоночная сетка для контентных экранов */
+    .content-block {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4.5rem;
+        align-items: center;
+    }
+
+    .text-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        text-align: left;
+    }
+
+    .text-col h2 {
+        text-align: left;
+    }
+
+    /* Чередование колонок на ПК */
+    .block-media-first .image-box {
+        order: 1;
+    }
+    .block-media-first .text-col {
+        order: 2;
+    }
+
+    .block-text-first .text-col {
+        order: 1;
+    }
+    .block-text-first .image-box {
+        order: 2;
+    }
+
+    /* Карточка цитаты на ПК */
+    .quote-card {
+        max-width: 680px;
+        padding: 2.5rem 3rem;
+        border-radius: 24px;
+    }
+}
