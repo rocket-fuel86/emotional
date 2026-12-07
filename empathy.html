@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Емпатія</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/empathy.css">
+</head>
+
+<body>
+
+    <div class="dynamic-bg" aria-hidden="true"></div>
+    <div id="progress"></div>
+
+    <header class="header page-header">
+        <a href="index.html" id="backBtn" class="nav-btn btn-back liquid-glass-fx"
+            aria-label="Повернутися на головну сторінку">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="btn-back-text" data-i18n="backText">Повернутися на головну</span>
+        </a>
+
+        <button id="lang-btn" class="lang-btn liquid-glass-fx" type="button">EN</button>
+    </header>
+
+    <button id="scrollTopBtn" class="nav-btn btn-top liquid-glass-fx" aria-label="Наверх" type="button">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <section class="hero">
+        <div class="hero-media">
+            <video id="heroVideo" class="hero-video" src="static/videos/empathy.mp4" autoplay loop muted playsinline
+                preload="auto"></video>
+            <div class="hero-vignette"></div>
+        </div>
+
+        <div class="hero-content">
+            <span class="hero-kicker liquid-glass-fx" data-i18n="kicker">ЕМОЦІЙНИЙ ІНТЕЛЕКТ</span>
+            <h1 data-i18n="heroTitle">ЕМПАТІЯ</h1>
+        </div>
+    </section>
+
+    <main class="content">
+
+        <section class="section content-block block-media-first">
+            <div class="text-col">
+                <h2 data-i18n="block1Title">Що таке емпатія</h2>
+                <p data-i18n="block1Text">
+                    Емпатія - це здатність розуміти переживання іншої людини та емоційно відгукуватися на них,
+                    розрізняючи власний і чужий досвід. Простими словами — намагатися зрозуміти, що відчуває людина і як
+                    вона бачить ситуацію, та перевіряти свої припущення в розмові.
+                </p>
+            </div>
+            <div class="image-box liquid-glass-fx">
+                <img src="static/img/empathy/empathy1.jpg" data-i18n-alt="block1Title">
+            </div>
+        </section>
+
+        <section class="section content-block block-text-first">
+            <div class="text-col">
+                <h2 data-i18n="block2Title">Три виміри емпатії</h2>
+                <p data-i18n="block2Text">
+                    Психологи виокремлюють когнітивну емпатію (розуміння думок і перспективи іншого), емоційну емпатію
+                    (здатність щиро співпереживати) та емпатійну турботу - готовність підтримати дією тоді, коли людина
+                    цього справді потребує.
+                </p>
+            </div>
+            <div class="image-box liquid-glass-fx">
+                <img src="static/img/empathy/empathy2.jpg" data-i18n-alt="block1Title">
+            </div>
+        </section>
+
+        <section class="section content-block block-media-first">
+            <div class="text-col">
+                <h2 data-i18n="block3Title">Симпатія, співчуття та емпатія</h2>
+                <p data-i18n="block3Text">
+                    Симпатія - це емоційна прихильність або жаль до людини з позиції спостерігача, співчуття - щире
+                    бажання полегшити її біль, а емпатія - здатність прожити ситуацію її очима. Якщо симпатія каже «мені
+                    тебе шкода», то емпатія допомагає відчути стан іншого без зверхності й дистанції.
+                </p>
+            </div>
+            <div class="image-box liquid-glass-fx">
+                <img src="static/img/empathy/empathy3.jpg" alt="Емпатія, співчуття та симпатія: у чому різниця" data-i18n-alt="block3Title">
+            </div>
+        </section>
+
+        <section class="section content-block block-text-first">
+            <div class="text-col">
+                <h2 data-i18n="block4Title">Як розвивати емпатію</h2>
+                <p data-i18n="block4Text">
+                    Розвиток емпатії починається з активного слухання без поспішних оцінок і порад. Звертайте увагу на
+                    невербальні сигнали, ставте відкриті запитання та намагайтеся зрозуміти контекст, у якому перебуває
+                    співрозмовник, перш ніж робити висновки.
+                </p>
+            </div>
+            <div class="image-box liquid-glass-fx">
+                <img src="static/img/empathy/empathy4.jpg" alt="Як розвивати емпатію" data-i18n-alt="block4Title">
+            </div>
+        </section>
+
+        <footer class="section footer-section">
+            <div class="quote-card liquid-glass-fx">
+                <blockquote class="quote-text" data-i18n="quoteText">
+                    «Емпатія - це вміння почути те, що не було сказано словами, і побачити те, що приховано за
+                    зовнішньою реакцією».
+                </blockquote>
+                <cite class="quote-author" data-i18n="quoteAuthor">Карл Роджерс</cite>
+                <div class="copyright">© 2026. Design made by Graphics, Texture, Animation team.</div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="static/js/empathy.js"></script>
+</body>
+
+</html>
