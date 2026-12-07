@@ -182,6 +182,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = 'empathy.html';
             } else if (sector.dataset.sector === '1') {
                 window.location.href = 'emotions.html';
+            } else if (sector.dataset.sector === '2') {
+                window.location.href = 'selfcontrol.html';
             } else {
                 window.location.href = 'BLANK';
             }
