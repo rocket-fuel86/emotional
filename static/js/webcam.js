@@ -57,11 +57,7 @@ const TRANSLATIONS = {
     }
 };
 
-const MODEL_SOURCES = [
-    './static/models',
-    // 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/',
-    // 'https://justadudewhohacks.github.io/face-api.js/models'
-];
+const MODEL_SOURCES = ['./static/models'];
 
 const videoEl = document.getElementById('video');
 const permissionCardEl = document.getElementById('permissionCard');

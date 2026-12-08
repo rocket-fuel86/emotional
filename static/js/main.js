@@ -6,27 +6,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const webcamRing = document.getElementById('webcam-ring');
     const ringTextPath = document.getElementById('ring-text-path');
 
+    const SECTOR_PAGES = {
+        '1': 'emotions.html',
+        '2': 'selfcontrol.html',
+        '3': 'empathy.html'
+    };
+
     const translations = {
         uk: {
             default: 'Емоційний інтелект',
             webcam: 'СКАНЕР ЕМОЦІЙ',
             sectors: { '1': 'ЕМОЦІЇ', '2': 'САМОКОНТРОЛЬ', '3': 'ЕМПАТІЯ' },
-            bgWords: {
-                '1': ['РАДІСТЬ', 'СМУТОК', 'ГНІВ', 'СТРАХ'],
-                '2': ['ДИСЦИПЛІНА', 'ТЕРПІННЯ', 'КОНТРОЛЬ', 'РІШЕННЯ'],
-                '3': ['РОЗУМІННЯ', 'ПІДТРИМКА', 'ТУРБОТА', 'СПІВЧУТТЯ']
-            },
             btnLabel: 'EN'
         },
         en: {
             default: 'Emotional intelligence',
             webcam: 'EMOTION SCANNER',
             sectors: { '1': 'EMOTIONS', '2': 'SELF-CONTROL', '3': 'EMPATHY' },
-            bgWords: {
-                '1': ['JOY', 'SADNESS', 'ANGER', 'FEAR'],
-                '2': ['DISCIPLINE', 'PATIENCE', 'CONTROL', 'DECISION'],
-                '3': ['UNDERSTANDING', 'SUPPORT', 'CARE', 'COMPASSION']
-            },
             btnLabel: 'UA'
         }
     };
@@ -34,17 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLang = 'uk';
     let activeSector = null;
     let animationTimeout;
-
-    function updateBackgroundWords(lang) {
-        const wordsDict = translations[lang].bgWords;
-
-        Object.keys(wordsDict).forEach(sectorId => {
-            const spans = document.querySelectorAll(`.words-sector-${sectorId} span`);
-            spans.forEach((span, index) => {
-                span.textContent = wordsDict[sectorId][index] || '';
-            });
-        });
-    }
 
     function updateTitle(title, isDefault = false) {
         clearTimeout(animationTimeout);
@@ -64,17 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.lang = lang;
         langBtn.textContent = dict.btnLabel;
 
-        updateBackgroundWords(lang);
-
         sectors.forEach(sector => {
             sector.setAttribute('aria-label', dict.sectors[sector.dataset.sector]);
         });
-
-        if (activeSector) {
-            updateTitle(dict.sectors[activeSector]);
-        } else {
-            updateTitle(dict.default, true);
-        }
 
         webcamRing.setAttribute('aria-label', dict.webcam);
 
@@ -178,14 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         sector.addEventListener('click', () => {
-            if (sector.dataset.sector === '3') {
-                window.location.href = 'empathy.html';
-            } else if (sector.dataset.sector === '1') {
-                window.location.href = 'emotions.html';
-            } else if (sector.dataset.sector === '2') {
-                window.location.href = 'selfcontrol.html';
-            } else {
-                window.location.href = 'BLANK';
+            const targetPage = SECTOR_PAGES[sector.dataset.sector];
+            if (targetPage) {
+                window.location.href = targetPage;
             }
         });
     });

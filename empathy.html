@@ -5,16 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Емпатія</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/empathy.css">
+    <link rel="stylesheet" href="static/css/common.css">
+    <link rel="stylesheet" href="static/css/topic.css">
 </head>
 
-<body>
+<body data-topic="empathy">
 
     <div class="dynamic-bg" aria-hidden="true"></div>
     <div id="progress"></div>
 
-    <header class="header page-header">
+    <header class="header">
         <a href="index.html" id="backBtn" class="nav-btn btn-back liquid-glass-fx"
             aria-label="Повернутися на головну сторінку">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -61,7 +61,7 @@
                 </p>
             </div>
             <div class="image-box liquid-glass-fx">
-                <img src="static/img/empathy/empathy1.jpg" data-i18n-alt="block1Title">
+                <img src="static/img/empathy/empathy1.jpg" alt="Що таке емпатія" data-i18n-alt="block1Title">
             </div>
         </section>
 
@@ -75,7 +75,7 @@
                 </p>
             </div>
             <div class="image-box liquid-glass-fx">
-                <img src="static/img/empathy/empathy2.jpg" data-i18n-alt="block1Title">
+                <img src="static/img/empathy/empathy2.jpg" alt="Три виміри емпатії" data-i18n-alt="block2Title">
             </div>
         </section>
 
@@ -120,7 +120,7 @@
 
     </main>
 
-    <script src="static/js/empathy.js"></script>
+    <script src="static/js/topic.js"></script>
 </body>
 
 </html>
