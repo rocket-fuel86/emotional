@@ -125,7 +125,7 @@ html, body {
             inset 0 -1.5px 2px rgba(255, 255, 255, 0.22);
     }
 
-    .back-pill:hover svg {
+    .back-pill:hover img {
         transform: translateX(-3px);
     }
 }
@@ -134,7 +134,7 @@ html, body {
     transform: scale(0.95);
 }
 
-.back-pill svg {
+.back-pill img {
     position: relative;
     z-index: 3;
     width: 21px;
