@@ -84,6 +84,15 @@
     border: var(--glass-border);
 }
 
+.nav-btn.liquid-glass-fx {
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
 .header {
     position: fixed;
     top: clamp(20px, 5vh, 48px);
@@ -120,6 +129,67 @@
 .lang-btn:hover {
     background-color: rgba(255, 255, 255, 0.25);
     transform: scale(1.05);
+}
+
+.nav-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-family: "San Francisco", -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 25;
+    text-decoration: none;
+    transition:
+        opacity 0.3s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+.btn-back {
+    position: absolute;
+    left: 0;
+}
+
+.btn-back-text {
+    display: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-back-text.is-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+@media (min-width: 900px) {
+    .btn-back {
+        width: auto;
+        height: 48px;
+        padding: 0 22px 0 18px;
+        gap: 10px;
+    }
+
+    .btn-back-text {
+        display: inline;
+        font-size: 0.95rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

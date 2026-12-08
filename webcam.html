@@ -25,17 +25,18 @@
         </div>
 
         <header class="header">
+            <a href="index.html" id="backButton" class="nav-btn btn-back liquid-glass-fx"
+                aria-label="Повернутися на головну">
+                <img src="static/img/icons/arrow-left.svg" alt="" width="22" height="22" aria-hidden="true">
+                <span id="backButtonLabel" class="btn-back-text">Повернутися на головну</span>
+            </a>
+
             <button id="lang-btn" class="lang-btn liquid-glass-fx" type="button">EN</button>
         </header>
 
-        <a href="index.html" id="backButton" class="back-pill liquid-glass" aria-label="Повернутися на головну">
-            <img src="static/img/icons/arrow-left.svg" alt="" width="21" height="21" aria-hidden="true">
-            <span id="backButtonLabel" class="back-pill-label">Повернутися на головну</span>
-        </a>
-
         <div id="permissionCard" class="permission-card liquid-glass">
             <p id="statusText" class="permission-text">Завантаження моделі розпізнавання...</p>
-            <button id="retryCameraBtn" type="button" class="glass-action-btn">Увімкнути камеру</button>
+            <button id="retryCameraBtn" type="button" class="nav-btn glass-action-btn liquid-glass-fx">Увімкнути камеру</button>
         </div>
 
         <div id="emotionCapsule" class="emotion-capsule liquid-glass" aria-live="polite">
