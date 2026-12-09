@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const webcamRing = document.getElementById('webcam-ring');
     const ringTextPath = document.getElementById('ring-text-path');
 
+    const LANG_STORAGE_KEY = 'ei_lang';
+    const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+    let currentLang = (savedLang === 'uk' || savedLang === 'en') ? savedLang : 'uk';
+
     const SECTOR_PAGES = {
         '1': 'emotions.html',
         '2': 'selfcontrol.html',
@@ -27,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    let currentLang = 'uk';
     let activeSector = null;
     let animationTimeout;
 
@@ -45,6 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+
         const dict = translations[lang];
         document.documentElement.lang = lang;
         langBtn.textContent = dict.btnLabel;
@@ -163,4 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     applyLanguage(currentLang);
+
+    window.addEventListener('pageshow', () => {
+        const latestLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if ((latestLang === 'uk' || latestLang === 'en') && latestLang !== currentLang) {
+            applyLanguage(latestLang);
+        }
+    });
 });

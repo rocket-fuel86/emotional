@@ -73,7 +73,9 @@ const SMOOTHING_WINDOW = 6;
 const DETECTION_INTERVAL_MS = 180;
 const NO_FACE_TIMEOUT_MS = 1200;
 
-let currentLang = 'uk';
+const LANG_STORAGE_KEY = 'ei_lang';
+const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+let currentLang = (savedLang === 'uk' || savedLang === 'en') ? savedLang : 'uk';
 let modelsReady = false;
 let detectionTimer = null;
 let expressionHistory = [];
@@ -82,7 +84,7 @@ let lastFaceTimestamp = 0;
 let currentStatusKey = 'loadingModels';
 let currentRetryKey = 'enableCamera';
 let currentCaptionState = { type: 'status', key: 'loadingModels' };
-let currentDisplayedText = TRANSLATIONS.uk.status.loadingModels;
+let currentDisplayedText = TRANSLATIONS[currentLang].status.loadingModels;
 let textSwapTimeout = null;
 let langSwapTimeout = null;
 
@@ -131,6 +133,8 @@ function setPermissionStatus(statusKey, retryKey = null) {
 
 function applyLanguage(lang, animate = true) {
     currentLang = lang;
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+
     const dict = getDict();
 
     document.documentElement.lang = lang;
@@ -144,7 +148,12 @@ function applyLanguage(lang, animate = true) {
         backButtonLabel.textContent = dict.backLabel;
         statusTextEl.textContent = dict.status[currentStatusKey];
         retryCameraBtn.textContent = dict.buttons[currentRetryKey];
-        setEmotionCaption(currentCaptionState);
+
+        clearTimeout(textSwapTimeout);
+        const immediateText = getCaptionText(currentCaptionState);
+        currentDisplayedText = immediateText;
+        emotionTextEl.textContent = immediateText;
+        emotionCapsuleEl.classList.remove('is-updating');
         return;
     }
 
@@ -314,4 +323,11 @@ backButton.addEventListener('click', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
     applyLanguage(currentLang, false);
     startCameraSession();
+});
+
+window.addEventListener('pageshow', () => {
+    const latestLang = localStorage.getItem(LANG_STORAGE_KEY);
+    if ((latestLang === 'uk' || latestLang === 'en') && latestLang !== currentLang) {
+        applyLanguage(latestLang, false);
+    }
 });
