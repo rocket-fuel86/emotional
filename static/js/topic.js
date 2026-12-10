@@ -121,7 +121,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const topicDict = TOPIC_TRANSLATIONS[topicKey];
     if (!topicDict) return;
 
-    let currentLang = "uk";
+    const LANG_STORAGE_KEY = 'ei_lang';
+    const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+    let currentLang = (savedLang === 'uk' || savedLang === 'en') ? savedLang : 'uk';
     let langAnimationTimeout;
 
     function getDict(lang) {
@@ -158,6 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function applyLanguage(lang, animate = true) {
+        currentLang = lang;
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+
         const dict = getDict(lang);
         clearTimeout(langAnimationTimeout);
 
@@ -211,4 +216,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     applyLanguage(currentLang, false);
+
+    window.addEventListener("pageshow", () => {
+        const latestLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if ((latestLang === "uk" || latestLang === "en") && latestLang !== currentLang) {
+            applyLanguage(latestLang, false);
+        }
+    });
 });
